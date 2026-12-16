@@ -1,8 +1,9 @@
 from rest_framework.views import APIView
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework_simplejwt.views import TokenObtainPairView
+from rest_framework_simplejwt.tokens import RefreshToken
 
 from .serializers import (
     RegistrationSerializer,
@@ -61,5 +62,25 @@ class LoginView(TokenObtainPairView):
         self.set_auth_cookies(tokens=tokens, response=response)
         response.data = self.build_response_data(user_serializer.user)
         return response
+
+class LogoutView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def remove_cookies(self, response):
+        response.delete_cookie("access_token", samesite="Lax")
+        response.delete_cookie("refresh_token", samesite="Lax")
+
+    def post(self, request):
+        refresh_cookie = request.COOKIES.get("refresh_token")
+        if refresh_cookie:
+            RefreshToken(refresh_cookie).blacklist()
+
+        response = Response()
+        self.remove_cookies(response=response)
+        response.data = { 
+            "detail": "Log-Out successfully! All Tokens will be deleted. Refresh token is now invalid."
+        }
+        return response
+
 
         
