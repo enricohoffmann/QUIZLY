@@ -17,6 +17,7 @@ db.sqlite3
 
 # User uploaded files
 media/
+audio_test/
 
 # Collected static files
 staticfiles/
@@ -26,3 +27,5 @@ staticfiles/
 .idea/
 .DS_Store
 Thumbs.db
+
+
