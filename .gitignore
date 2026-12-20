@@ -28,4 +28,7 @@ staticfiles/
 .DS_Store
 Thumbs.db
 
+# Keys
+keys/
+
 
